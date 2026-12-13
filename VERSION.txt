@@ -1,0 +1,4 @@
+DREAM HOUSE Corporate Workspace
+Version: 2026.12-mobile-enterprise-refresh
+Build: 2026-12-12
+Mobile-first company workspace with property CRM, clients, Supabase sync, team roles, and PDF exports.
