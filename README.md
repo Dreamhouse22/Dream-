@@ -1,13 +1,23 @@
-# DREAM HOUSE — Mobile Company Workspace
+# DREAM HOUSE — Full Corporate System
 
-Complete mobile-first real-estate workspace for DREAM HOUSE.
+Mobile-first company workspace for DREAM HOUSE, built on the existing GitHub Pages + Supabase project.
 
-- Deploy the contents of this package to the **root** of a new GitHub Pages repository.
-- Keep using the existing Supabase project configured in `supabase-config.js`.
-- Read `START-HERE-AR.md` before deployment.
-- Do not rerun the SQL setup scripts on an existing live database unless you are intentionally creating a new database.
+## Included areas
+- Existing property inventory and client CRM (preserved)
+- Deals and sales pipeline
+- Team tasks and follow-up
+- Viewings and appointments
+- Finance ledger and commissions (owner/manager only)
+- Company analytics
+- Team roles, audit history, PDF property/client reports, and CSV exports
 
-This package includes the complete site source, data import, PDF engine, brand assets, Supabase configuration, and SQL reference/migration files.
+## Deployment
+1. Keep the existing Supabase project and existing property/client tables.
+2. In Supabase SQL Editor, run `FULL-CORPORATE-MIGRATION.sql` once.
+3. Replace the files in the existing GitHub Pages repository with the contents of this ZIP.
+4. Wait for GitHub Pages to deploy, then refresh Safari.
+5. Create employee Auth accounts in Supabase Authentication → Users. The existing auth trigger creates each team membership as `agent`; adjust roles from the owner's Team page.
 
-## Corporate mobile refresh (2026-12-12)
-This build includes a unified petrol-green / ivory / champagne identity, mobile-first layouts, an explicit cloud refresh action, robust property selection, touch-friendly featured-property navigation, and an iOS-aware PDF delivery path. See `START-HERE-AR.md` for setup and iPhone PDF save instructions.
+Read `START-HERE-AR.md` for the Arabic step-by-step instructions and important limitations.
+
+The migration is additive and does not delete existing property/client data. The browser build has been syntax-checked; a live end-to-end test still requires running the SQL migration and signing in with real Supabase accounts.

@@ -2,7 +2,7 @@
 (function(){
   'use strict';
   const A4W=1200,A4H=1697,M=56;
-  const C={primary:'#102B28',secondary:'#174B43',accent:'#174B43',navy:'#102B28',slate:'#F3F1E9',plum:'#E8EEE7',border:'#E8EEE7',graphite:'#102B28',muted:'#174B43',blue:'#174B43',violet:'#174B43',coral:'#174B43',amber:'#E8EEE7',soft:'#E8EEE7',softV:'#E8EEE7',softB:'#F3F1E9',softN:'#F3F1E9',white:'#FFFFFF',ink:'#102B28'};
+  const C={primary:'#023A46',secondary:'#023A46',accent:'#023A46',navy:'#023A46',slate:'#F3F1E9',plum:'#F1E6DA',border:'#F1E6DA',graphite:'#023A46',muted:'#023A46',blue:'#023A46',violet:'#023A46',coral:'#023A46',amber:'#F1E6DA',soft:'#F1E6DA',softV:'#F1E6DA',softB:'#F3F1E9',softN:'#F3F1E9',white:'#FFFFFF',ink:'#023A46'};
   const money=n=>new Intl.NumberFormat('ar-EG').format(Number(n||0))+' ج.م';
   const clean=v=>String(v??'').replace(/\s+/g,' ').trim();
   const has=v=>{const s=clean(v);return s!==''&&s!=='—'&&s!=='undefined'&&s!=='null'};
@@ -17,7 +17,7 @@
     const s=r/50;
     const X=v=>cx+v*s, Y=v=>cy+v*s;
     const stroke=ctx.createLinearGradient(X(-42),Y(-42),X(42),Y(42));
-    stroke.addColorStop(0,'#F4FBF8');stroke.addColorStop(.55,'#D9C7A2');stroke.addColorStop(1,'#35BDAA');
+    stroke.addColorStop(0,'#F4FBF8');stroke.addColorStop(.55,'#E3CCB5');stroke.addColorStop(1,'#37B2B2');
     ctx.lineCap='round';ctx.lineJoin='round';
     // Open architectural frame with measured corner cuts.
     ctx.strokeStyle='rgba(156,235,221,.48)';ctx.lineWidth=1.15*s;
@@ -36,7 +36,7 @@
     [-21,-7,7,21].forEach(y=>{ctx.beginPath();ctx.moveTo(X(-6),Y(y));ctx.lineTo(X(9),Y(y));ctx.stroke()});
     // Fine foundation line and a restrained mint datum point.
     ctx.strokeStyle='rgba(183,240,228,.72)';ctx.lineWidth=1.4*s;ctx.beginPath();ctx.moveTo(X(-43),Y(38));ctx.lineTo(X(43),Y(38));ctx.stroke();
-    ctx.fillStyle='#B99A63';ctx.beginPath();ctx.arc(X(12),Y(-34),2.8*s,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#E3CCB5';ctx.beginPath();ctx.arc(X(12),Y(-34),2.8*s,0,Math.PI*2);ctx.fill();
     ctx.restore();
   }
   function groupOf(x){if(x?.category==='أراضي'||String(x?.type||'').includes('أرض')||x?.type==='أسهم')return 'أراضي';if(['شقة','فيلا'].includes(x?.type))return 'شقق';if(['عمارة','برج','بيت','بيت مشاركة'].includes(x?.type))return 'عمارات';return 'أخرى';}
@@ -76,13 +76,13 @@
     for(const [k,v] of Object.entries(x)){const privateKey=/(owner|seller|landlord|sourceperson|sourceowner|ownername|ownerphone|sellerphone|contactperson|broker|agentname)/i.test(k);if(privateKey||['phone','mobile','whatsapp','contact'].includes(k.toLowerCase())||ignored.has(k)||k in labelMap||!has(v)||typeof v==='object')continue;push(k,v,k)}
     return out;
   }
-  const palette={أراضي:{accent:'#174B43',soft:'#E8EEE7',badge:'أرض'},شقق:{accent:'#174B43',soft:'#E8EEE7',badge:'شقة'},عمارات:{accent:'#174B43',soft:'#E8EEE7',badge:'عمارة'},أخرى:{accent:'#102B28',soft:'#E8EEE7',badge:'عقار'}};
-  function drawField(ctx,f,x,y,w,h,palette={accent:'#174B43',soft:'#E8EEE7',line:'#D6DED3'}){
-    ctx.fillStyle=palette.soft||'#E8EEE7';roundRect(ctx,x,y,w,h,12);ctx.fill();
-    ctx.strokeStyle=palette.line||'#D6DED3';ctx.lineWidth=1.2;roundRect(ctx,x,y,w,h,12);ctx.stroke();
-    ctx.fillStyle=palette.accent||'#174B43';roundRect(ctx,x+w-7,y+10,3,h-20,2);ctx.fill();
-    rtl(ctx,f[0],x+w-18,y+8,w-36,10,'#61776C','600',1);
-    rtl(ctx,f[1],x+w-18,y+26,w-36,14,'#102B28','600',2);
+  const palette={أراضي:{accent:'#023A46',soft:'#F1E6DA',badge:'أرض'},شقق:{accent:'#023A46',soft:'#F1E6DA',badge:'شقة'},عمارات:{accent:'#023A46',soft:'#F1E6DA',badge:'عمارة'},أخرى:{accent:'#023A46',soft:'#F1E6DA',badge:'عقار'}};
+  function drawField(ctx,f,x,y,w,h,palette={accent:'#023A46',soft:'#F1E6DA',line:'#D9C6B3'}){
+    ctx.fillStyle=palette.soft||'#F1E6DA';roundRect(ctx,x,y,w,h,12);ctx.fill();
+    ctx.strokeStyle=palette.line||'#D9C6B3';ctx.lineWidth=1.2;roundRect(ctx,x,y,w,h,12);ctx.stroke();
+    ctx.fillStyle=palette.accent||'#023A46';roundRect(ctx,x+w-7,y+10,3,h-20,2);ctx.fill();
+    rtl(ctx,f[0],x+w-18,y+8,w-36,10,'#526B70','600',1);
+    rtl(ctx,f[1],x+w-18,y+26,w-36,14,'#023A46','600',2);
   }
 
 
@@ -97,21 +97,21 @@
     await Promise.all(urls.map(url=>new Promise(resolve=>{if(mediaCache.has(url))return resolve();const im=new Image();if(/^https?:/i.test(url))im.crossOrigin='anonymous';im.onload=()=>{mediaCache.set(url,im);resolve()};im.onerror=()=>resolve();im.src=url})));
   }
   function drawCard(ctx,raw,x,y,w,h,idx){
-    const v=derived(raw),g=groupOf(v),ink='#102B28',muted='#61776C',gold='#B99A63',paper='#E2E9D9',line='#D6DED3';
+    const v=derived(raw),g=groupOf(v),ink='#023A46',muted='#526B70',gold='#E3CCB5',paper='#E3CCB5',line='#D9C6B3';
     ctx.save();
     ctx.shadowColor='rgba(47,65,43,.08)';ctx.shadowBlur=13;ctx.shadowOffsetY=4;
     ctx.fillStyle=paper;roundRect(ctx,x,y,w,h,20);ctx.fill();ctx.shadowColor='transparent';
     ctx.strokeStyle=line;ctx.lineWidth=1.5;roundRect(ctx,x,y,w,h,20);ctx.stroke();
     // Soft sage title band, integrated with the page rather than a dark slab.
     ctx.save();roundRect(ctx,x+2,y+2,w-4,72,18);ctx.clip();
-    const hg=ctx.createLinearGradient(x,y,x+w,y+72);hg.addColorStop(0,'#E2E9DF');hg.addColorStop(.6,'#F3F1E9');hg.addColorStop(1,'#E8EEE7');
+    const hg=ctx.createLinearGradient(x,y,x+w,y+72);hg.addColorStop(0,'#E2E9DF');hg.addColorStop(.6,'#F3F1E9');hg.addColorStop(1,'#F1E6DA');
     ctx.fillStyle=hg;ctx.fillRect(x,y,w,74);ctx.restore();
     rtl(ctx,v.title||v.type||'عقار',x+w-24,y+15,w*.68,22,ink,'700',1);
     rtl(ctx,`DH / ${v.id||idx+1}`,x+w-24,y+45,170,10,muted,'600',1);
     ctx.fillStyle='rgba(255,255,255,.48)';roundRect(ctx,x+16,y+19,Math.min(w*.28,175),32,16);ctx.fill();
     ctx.font='600 12px Cairo,Arial';ctx.fillStyle=ink;ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';ctx.fillText(clean(v.area||v.location||'الفيوم'),x+16+Math.min(w*.28,175)/2,y+35,Math.min(w*.28,175)-12);
     const py=y+88;
-    ctx.save();ctx.translate(x+18,py+40);ctx.rotate(-.018);ctx.fillStyle='#174B43';roundRect(ctx,0,0,w-42,55,13);ctx.fill();ctx.restore();
+    ctx.save();ctx.translate(x+18,py+40);ctx.rotate(-.018);ctx.fillStyle='#023A46';roundRect(ctx,0,0,w-42,55,13);ctx.fill();ctx.restore();
     rtl(ctx,v.priceText||money(v.price),x+w-25,py+8,w-52,25,'#FFFFFF','700',1);
     const unit=has(v.size)&&Number(v.size)>0?`${new Intl.NumberFormat('ar-EG').format(Number(v.price||0)/Number(v.size))} جنيه/م²`:'';
     if(unit)rtl(ctx,unit,x+w-26,py+39,w-54,10,'#F3F1E9','500',1);
@@ -134,18 +134,18 @@
 
   function drawPage(kind,items,pageNo,totalPages){
     const c=document.createElement('canvas');c.width=A4W;c.height=A4H;const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=true;
-    const ink='#102B28',muted='#61776C',accent='#174B43',paper='#F3F1E9',soft='#E8EEE7',line='#D6DED3';
+    const ink='#023A46',muted='#526B70',accent='#023A46',paper='#F3F1E9',soft='#F1E6DA',line='#D9C6B3';
     ctx.fillStyle=paper;ctx.fillRect(0,0,A4W,A4H);
     // Soft olive page frame and a calm, integrated company masthead.
     ctx.strokeStyle='#A8CEC5';ctx.lineWidth=2;roundRect(ctx,28,28,A4W-56,A4H-56,26);ctx.stroke();
-    ctx.fillStyle='#0B514B';roundRect(ctx,76,54,A4W-152,252,28);ctx.fill();
-    ctx.strokeStyle='#D6DED3';ctx.lineWidth=1.2;roundRect(ctx,76,54,A4W-152,252,28);ctx.stroke();
+    ctx.fillStyle='#023A46';roundRect(ctx,76,54,A4W-152,252,28);ctx.fill();
+    ctx.strokeStyle='#D9C6B3';ctx.lineWidth=1.2;roundRect(ctx,76,54,A4W-152,252,28);ctx.stroke();
     drawBrandMark(ctx,A4W/2,112,39);
     ctx.font='700 42px Inter,Arial,sans-serif';ctx.fillStyle='#F3F1E9';ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText('DREAM HOUSE',A4W/2,166);
-    ctx.font='600 14px Inter,Arial,sans-serif';ctx.fillStyle='#D9C7A2';ctx.fillText('REAL ESTATE GROUP',A4W/2,215);
-    ctx.strokeStyle='#B99A63';ctx.beginPath();ctx.moveTo(360,244);ctx.lineTo(840,244);ctx.stroke();
+    ctx.font='600 14px Inter,Arial,sans-serif';ctx.fillStyle='#E3CCB5';ctx.fillText('REAL ESTATE GROUP',A4W/2,215);
+    ctx.strokeStyle='#E3CCB5';ctx.beginPath();ctx.moveTo(360,244);ctx.lineTo(840,244);ctx.stroke();
     ctx.font='600 16px Inter,Arial,sans-serif';ctx.fillStyle='#F3F1E9';ctx.fillText('Engineer Ahmed Galal',A4W/2,254);
-    ctx.font='500 13px Inter,Arial,sans-serif';ctx.fillStyle='#BCE6DC';ctx.fillText('01035032020   ·   01005222621',A4W/2,278);
+    ctx.font='500 13px Inter,Arial,sans-serif';ctx.fillStyle='#37B2B2';ctx.fillText('01035032020   ·   01005222621',A4W/2,278);
     ctx.font='700 32px Inter,Arial,sans-serif';ctx.fillStyle=ink;ctx.textAlign='right';ctx.fillText(kind==='clients'?'CLIENT PORTFOLIO':'PROPERTY COLLECTION',A4W-112,342);
     ctx.font='600 19px Cairo,Arial,sans-serif';ctx.fillStyle=muted;ctx.fillText(kind==='clients'?'ملف العملاء والطلبات':'مجموعة مختارة من العروض العقارية',A4W-112,390);
     ctx.font='500 13px Cairo,Arial,sans-serif';ctx.fillStyle=muted;ctx.textAlign='left';ctx.fillText(`${new Date().toLocaleDateString('ar-EG')}   /   ${pageNo} — ${totalPages}`,100,399);
@@ -156,7 +156,7 @@
     }else{
       const marginX=82,cardW=A4W-2*marginX,cardH=A4H-top-190;drawCard(ctx,items[0],marginX,top+2,cardW,cardH,pageNo-1);
     }
-    const fy=A4H-92;ctx.fillStyle='#E8EEE7';roundRect(ctx,82,fy-10,A4W-164,54,16);ctx.fill();ctx.strokeStyle=line;ctx.lineWidth=1;roundRect(ctx,82,fy-10,A4W-164,54,16);ctx.stroke();
+    const fy=A4H-92;ctx.fillStyle='#F1E6DA';roundRect(ctx,82,fy-10,A4W-164,54,16);ctx.fill();ctx.strokeStyle=line;ctx.lineWidth=1;roundRect(ctx,82,fy-10,A4W-164,54,16);ctx.stroke();
     ctx.font='700 13px Inter,Arial,sans-serif';ctx.fillStyle=ink;ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText('DREAM HOUSE  /  REAL ESTATE GROUP  /  FAYOUM',A4W/2,fy+1);
     ctx.font='500 11px Inter,Arial,sans-serif';ctx.fillStyle=muted;ctx.fillText(`Engineer Ahmed Galal   ·   01035032020   ·   01005222621   ·   ${pageNo} / ${totalPages}`,A4W/2,fy+23);
     return c;
@@ -170,7 +170,7 @@
     const header=ascii('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');let chunks=[header],offsets=[0],pos=header.length;objects.forEach((parts,i)=>{const h=ascii(`${i+1} 0 obj\n`),t=ascii('\nendobj\n');offsets.push(pos);chunks.push(h);pos+=h.length;for(const part of parts){chunks.push(part);pos+=part.length}chunks.push(t);pos+=t.length});const xrefPos=pos;let xref=`xref\n0 ${objects.length+1}\n0000000000 65535 f \n`;for(let i=1;i<offsets.length;i++)xref+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';xref+=`trailer\n<< /Size ${objects.length+1} /Root ${catalog} 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;chunks.push(ascii(xref));return new Blob(chunks,{type:'application/pdf'});
   }
   // One consistent brand palette across every property brochure.
-  const pdfPalettes=[{a:'#E9F0EA',b:'#F7F5EF',accent:'#17665D',deep:'#123F3A',soft:'#E4EEE8',line:'#C9D8D0',ink:'#18332F'}];
+  const pdfPalettes=[{a:'#E9F0EA',b:'#F7F5EF',accent:'#37B2B2',deep:'#023A46',soft:'#E4EEE8',line:'#C9D8D0',ink:'#023A46'}];
   function paletteForProperty(v){
     const key=String(v.id||v.title||v.type||'property');
     let hash=0;for(let i=0;i<key.length;i++)hash=(hash*31+key.charCodeAt(i))>>>0;
@@ -178,22 +178,22 @@
   }
   function premiumPropertyPage(raw,pageNo,totalPages,continued=false,offset=0){
     const v=derived(raw),g=groupOf(v),c=document.createElement('canvas');c.width=A4W;c.height=A4H;const ctx=c.getContext('2d');
-    const pal=paletteForProperty(v),ink='#102B28',muted='#61776C',accent='#174B43',paper='#F3F1E9',line='#D6DED3',soft='#E8EEE7';
+    const pal=paletteForProperty(v),ink='#023A46',muted='#526B70',accent='#023A46',paper='#F3F1E9',line='#D9C6B3',soft='#F1E6DA';
     ctx.fillStyle=paper;ctx.fillRect(0,0,A4W,A4H);
     ctx.strokeStyle='#A8CEC5';ctx.lineWidth=2;roundRect(ctx,28,28,A4W-56,A4H-56,26);ctx.stroke();
     // Light sage brand panel: the mark, company name and owner details read as one signature.
-    ctx.fillStyle='#0B514B';roundRect(ctx,76,48,A4W-152,250,28);ctx.fill();ctx.strokeStyle=line;ctx.lineWidth=1.2;roundRect(ctx,76,48,A4W-152,250,28);ctx.stroke();
+    ctx.fillStyle='#023A46';roundRect(ctx,76,48,A4W-152,250,28);ctx.fill();ctx.strokeStyle=line;ctx.lineWidth=1.2;roundRect(ctx,76,48,A4W-152,250,28);ctx.stroke();
     drawBrandMark(ctx,A4W/2,103,37);
     ctx.font='700 43px Inter,Arial,sans-serif';ctx.fillStyle='#F3F1E9';ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText('DREAM HOUSE',A4W/2,153);
-    ctx.font='600 14px Inter,Arial,sans-serif';ctx.fillStyle='#D9C7A2';ctx.fillText('REAL ESTATE GROUP',A4W/2,204);
-    ctx.strokeStyle='#B99A63';ctx.beginPath();ctx.moveTo(360,231);ctx.lineTo(840,231);ctx.stroke();
+    ctx.font='600 14px Inter,Arial,sans-serif';ctx.fillStyle='#E3CCB5';ctx.fillText('REAL ESTATE GROUP',A4W/2,204);
+    ctx.strokeStyle='#E3CCB5';ctx.beginPath();ctx.moveTo(360,231);ctx.lineTo(840,231);ctx.stroke();
     ctx.font='600 16px Inter,Arial,sans-serif';ctx.fillStyle='#F3F1E9';ctx.fillText('Engineer Ahmed Galal',A4W/2,240);
-    ctx.font='500 13px Inter,Arial,sans-serif';ctx.fillStyle='#BCE6DC';ctx.fillText('01035032020   ·   01005222621',A4W/2,266);
+    ctx.font='500 13px Inter,Arial,sans-serif';ctx.fillStyle='#37B2B2';ctx.fillText('01035032020   ·   01005222621',A4W/2,266);
     // Property title and concise metadata.
     const title=clean(v.title||v.type||'عقار');rtl(ctx,title,A4W-86,328,A4W-172,34,ink,'700',2);
     rtl(ctx,`${v.type||'عقار'}  ·  ${g}  ·  ${v.purpose||'—'}  ·  ${v.area||v.location||'الفيوم'}`,A4W-86,414,A4W-172,16,muted,'500',2);
-    ctx.fillStyle='#174B43';roundRect(ctx,82,468,A4W-164,108,18);ctx.fill();
-    rtl(ctx,'السعر المطلوب',A4W-112,486,400,14,'#D9C7A2','600',1);
+    ctx.fillStyle='#023A46';roundRect(ctx,82,468,A4W-164,108,18);ctx.fill();
+    rtl(ctx,'السعر المطلوب',A4W-112,486,400,14,'#E3CCB5','600',1);
     rtl(ctx,v.priceText||money(v.price),A4W-112,516,A4W-240,29,'#FFFFFF','700',1);
     rtl(ctx,`المساحة: ${has(v.sizeText)?v.sizeText:(has(v.size)?v.size+' م²':'غير محددة')}`,250,520,250,17,'#FFFFFF','600',1);
     let y=610;
@@ -204,12 +204,12 @@
     }
     const all=fields(v),chunkSize=12,start=offset,subset=all.slice(start,start+chunkSize),cols=2,gap=14,fw=(A4W-164-gap)/2,fh=66;
     rtl(ctx,continued?'استكمال بيانات العقار':'تفاصيل ومواصفات العقار',A4W-84,y,A4W-168,21,ink,'700',1);y+=40;
-    subset.forEach((f,i)=>{const row=Math.floor(i/cols),col=i%cols,x=82+col*(fw+gap),fy=y+row*(fh+9);drawField(ctx,f,x,fy,fw,fh,{accent:'#174B43',soft:'#E8EEE7',line:'#D6DED3'});});
+    subset.forEach((f,i)=>{const row=Math.floor(i/cols),col=i%cols,x=82+col*(fw+gap),fy=y+row*(fh+9);drawField(ctx,f,x,fy,fw,fh,{accent:'#023A46',soft:'#F1E6DA',line:'#D9C6B3'});});
     y+=Math.ceil(subset.length/cols)*(fh+9)+20;
     const isLast=start+chunkSize>=all.length;
     if(isLast&&has(v.desc)){const desc=clean(v.desc),maxW=A4W-220,font='500 16px Cairo,Arial,sans-serif';ctx.font=font;const lines=wrap(ctx,desc,maxW,font),maxLines=Math.max(2,Math.floor((A4H-190-y)/25));if(y+60<A4H-145){ctx.strokeStyle=line;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(82,y);ctx.lineTo(A4W-82,y);ctx.stroke();rtl(ctx,'الوصف الكامل والملاحظات',A4W-90,y+16,maxW,17,accent,'700',1);lines.slice(0,maxLines).forEach((lineText,i)=>rtl(ctx,lineText,A4W-90,y+48+i*23,maxW,15,ink,'500',1));}}
     // Restrained footer ribbon; no dark slab and no paper-white blocks.
-    ctx.fillStyle='#E8EEE7';roundRect(ctx,82,A4H-100,A4W-164,54,15);ctx.fill();ctx.strokeStyle=line;ctx.lineWidth=1;roundRect(ctx,82,A4H-100,A4W-164,54,15);ctx.stroke();
+    ctx.fillStyle='#F1E6DA';roundRect(ctx,82,A4H-100,A4W-164,54,15);ctx.fill();ctx.strokeStyle=line;ctx.lineWidth=1;roundRect(ctx,82,A4H-100,A4W-164,54,15);ctx.stroke();
     ctx.font='600 12px Inter,Arial,sans-serif';ctx.fillStyle=ink;ctx.textAlign='center';ctx.direction='ltr';ctx.textBaseline='middle';ctx.fillText(`DREAM HOUSE  ·  ${v.id||''}  ·  ${pageNo} / ${totalPages}`,A4W/2,A4H-81);
     ctx.font='500 10px Inter,Arial,sans-serif';ctx.fillStyle=muted;ctx.fillText('Engineer Ahmed Galal  ·  01035032020  ·  01005222621',A4W/2,A4H-61);
     return c;

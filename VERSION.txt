@@ -1,4 +1,3 @@
-DREAM HOUSE Corporate Workspace
-Version: 2026.12-mobile-enterprise-refresh
-Build: 2026-12-12
-Mobile-first company workspace with property CRM, clients, Supabase sync, team roles, and PDF exports.
+DREAM HOUSE FULL CORPORATE SYSTEM
+Version: 2026.12.14-full-1
+Base: Existing Ocean Corporate build + full company modules
