@@ -3,20 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<meta name="theme-color" content="#023A46" />
-<title>DREAM HOUSE — إدارة عقارات الفيوم</title>
+<meta name="theme-color" content="#073B40" />
+<title>DREAM HOUSE — نظام إدارة الشركة العقارية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="./dream-house-mark.svg?v=20261214logo2">
-<link rel="icon" type="image/png" sizes="32x32" href="./dh-home-icon-180.png?v=20261214logo2">
-<link rel="apple-touch-icon" sizes="180x180" href="./dh-home-icon-180.png?v=20261214logo2">
-<link rel="manifest" href="./site.webmanifest">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="DREAM HOUSE">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="./styles.css?v=20261214-full-corporate-1">
+<link rel="icon" type="image/svg+xml" href="./dream-house-mark.svg">
+<link rel="stylesheet" href="./styles.css?v=20261217-enterprise-v9">
 <meta name="company-website" content="www.DreamHous.se">
 </head>
 <body class="login-active">
@@ -61,12 +54,9 @@
       <button class="nav-pill active" data-section="dashboard">الرئيسية</button>
       <button class="nav-pill" data-section="properties">العقارات</button>
       <button class="nav-pill" data-section="clients">العملاء</button>
+      <button class="nav-pill" data-section="operations">إدارة الأعمال</button>
       <button class="nav-pill" data-section="reports">التقارير</button>
-      <button class="nav-pill" data-section="deals">الصفقات</button>
-      <button class="nav-pill" data-section="tasks">المهام</button>
-      <button class="nav-pill" data-section="appointments">المعاينات</button>
-      <button class="nav-pill" id="financeNav" data-section="finance">الحسابات</button>
-      <button class="nav-pill" data-section="analytics">تحليلات الشركة</button>
+      <button class="nav-pill" data-section="companyHub">مركز الشركة</button>
       <button class="nav-pill hidden" id="teamNav" data-section="team">فريق الشركة</button>
     </nav>
 
@@ -87,6 +77,7 @@
           <button class="quick-action accent" data-go="properties"><span class="quick-icon"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></span><b>بحث سريع</b><small>اعثر على أي عقار فورًا</small></button>
         </div>
       </div>
+      <section class="panel followup-panel"><div class="panel-head"><div><div class="eyebrow">CLIENT RELATIONS</div><h4>استحقاقات متابعة العملاء</h4><span>العملاء المطلوب التواصل معهم اليوم أو المتأخرون</span></div><button class="ghost" data-go="clients">كل العملاء ←</button></div><div id="dashboardFollowups" class="followup-list"></div></section>
       <div class="panel"><div class="panel-head"><div><h4>أحدث العقارات</h4><span>آخر ما تم تسجيله في النظام</span></div><button class="ghost" data-go="properties">عرض الكل →</button></div><div id="recentProperties" class="property-list"></div></div>
     </section>
 
@@ -99,8 +90,49 @@
 
     <section id="clients" class="section">
       <div class="section-head"><div><div class="eyebrow">CLIENT CRM</div><h3>العملاء والطلبات</h3></div><button class="primary" id="addClientBtn">+ إضافة عميل</button></div>
-      <div class="panel client-search"><input id="clientSearch" placeholder="ابحث باسم العميل، الهاتف، الطلب..."> <select id="clientTypeFilter"><option value="">كل الطلبات</option><option>شقة</option><option>بيت</option><option>عمارة</option><option>محل</option><option>أرض</option><option>فيلا</option></select></div>
+      <div class="client-kpis" id="clientKpis"></div>
+      <div class="followup-toolbar panel"><div><b>مواعيد المتابعة</b><small>متأخر · اليوم · قادم</small></div><select id="clientFollowupFilter" aria-label="تصفية مواعيد المتابعة"><option value="all">كل العملاء</option><option value="due">مطلوب متابعتهم</option><option value="overdue">متأخرون</option><option value="today">اليوم</option><option value="upcoming">القادمون</option><option value="none">بدون موعد</option></select></div>
+      <div class="panel client-search"><input id="clientSearch" placeholder="ابحث باسم العميل، الهاتف، الطلب، الموظف..."><select id="clientTypeFilter"><option value="">كل الطلبات</option><option>شقة</option><option>بيت</option><option>عمارة</option><option>محل</option><option>أرض</option><option>فيلا</option></select></div>
       <div id="clientsList" class="client-grid"></div>
+    </section>
+
+    <section id="operations" class="section">
+      <div class="section-head"><div><div class="eyebrow">BUSINESS OPERATIONS</div><h3>إدارة الأعمال والصفقات</h3><p class="section-subtitle">مركز متابعة الأداء اليومي ومسار العملاء والصفقات داخل الشركة.</p></div><button class="ghost" type="button" onclick="renderOperations()">تحديث المؤشرات ↻</button></div>
+      <div class="ops-kpis" id="opsKpis"></div>
+      <div class="ops-layout">
+        <section class="panel ops-panel"><div class="panel-head"><div><div class="eyebrow">SALES PIPELINE</div><h4>مسار تحويل العملاء</h4><span>توزيع العملاء حسب مرحلة التعامل</span></div></div><div id="salesPipeline" class="pipeline-grid"></div></section>
+        <section class="panel ops-panel"><div class="panel-head"><div><div class="eyebrow">TEAM PERFORMANCE</div><h4>متابعة فريق العمل</h4><span>عدد العملاء المسندين لكل موظف</span></div></div><div id="staffWorkload" class="staff-workload"></div></section>
+      </div>
+      <section class="panel ops-panel"><div class="panel-head"><div><div class="eyebrow">FOLLOW-UP QUEUE</div><h4>قائمة مهام المتابعة</h4><span>المواعيد المستحقة والقادمة من ملفات العملاء</span></div><button class="ghost" data-go="clients">إدارة العملاء ←</button></div><div id="opsFollowupQueue" class="ops-queue"></div></section>
+      <section class="panel ops-panel"><div class="panel-head"><div><div class="eyebrow">CLOSED BUSINESS</div><h4>الصفقات والعمولات المسجلة</h4><span>تظهر الصفقات التي تم التعاقد عليها مع قيمة الصفقة والعمولة المسجلة</span></div></div><div id="closedDeals" class="deals-list"></div></section>
+      <div class="ops-insight-grid">
+        <section class="panel ops-panel"><div class="panel-head"><div><div class="eyebrow">SMART PROPERTY MATCH</div><h4>ترشيحات العقارات للعملاء</h4><span>مطابقة أولية حسب نوع الطلب والمنطقة والميزانية المسجلة</span></div><span class="insight-mark">✦</span></div><div id="smartMatches" class="smart-match-list"></div></section>
+        <section class="panel ops-panel"><div class="panel-head"><div><div class="eyebrow">COMPANY CONTROL</div><h4>تنبيهات تحتاج قرارك</h4><span>نقاط تشغيلية تستحق مراجعة المدير</span></div><span class="insight-mark">!</span></div><div id="companyAlerts" class="company-alert-list"></div></section>
+      </div>
+    </section>
+
+    <section id="companyHub" class="section">
+      <div class="section-head"><div><div class="eyebrow">ENTERPRISE OPERATIONS</div><h3>مركز تشغيل الشركة</h3><p class="section-subtitle">المهام والصفقات والحسابات والفروع في مساحة واحدة متزامنة.</p></div><span class="system-badge" id="enterpriseSyncState">بانتظار قاعدة البيانات</span></div>
+      <div class="hub-kpis" id="hubKpis"></div>
+      <div class="hub-grid">
+        <section class="panel hub-panel"><div class="panel-head"><div><div class="eyebrow">TASK MANAGEMENT</div><h4>المهام والاجتماعات</h4><span>مهام محددة بمسؤول وموعد وأولوية</span></div></div>
+          <form id="taskForm" class="hub-form"><input id="taskTitle" required placeholder="عنوان المهمة"><input id="taskAssignee" placeholder="بريد الموظف المسؤول"><div class="form-grid"><label>موعد التنفيذ<input id="taskDue" type="date"></label><label>الأولوية<select id="taskPriority"><option value="normal">عادية</option><option value="high">مهمة</option><option value="urgent">عاجلة</option></select></label></div><label>تفاصيل المهمة<textarea id="taskDescription" rows="2" placeholder="تفاصيل أو ملاحظات"></textarea></label><button class="primary" type="submit">+ إضافة مهمة</button></form>
+          <div id="taskList" class="hub-list"></div>
+        </section>
+        <section class="panel hub-panel"><div class="panel-head"><div><div class="eyebrow">DEAL TRACKING</div><h4>إدارة الصفقات</h4><span>تتبع الصفقة من العرض حتى الإغلاق</span></div></div>
+          <form id="dealForm" class="hub-form"><input id="dealTitle" required placeholder="اسم الصفقة / العميل"><div class="form-grid"><label>قيمة الصفقة بالجنيه<input id="dealAmount" type="number" min="0" required></label><label>المرحلة<select id="dealStage"><option value="lead">فرصة جديدة</option><option value="viewing">معاينة</option><option value="negotiation">تفاوض</option><option value="reserved">محجوزة</option><option value="won">تم التعاقد</option><option value="lost">لم تتم</option></select></label><label>المسؤول<input id="dealAssignee" placeholder="بريد الموظف"></label><label>موعد الإغلاق المتوقع<input id="dealCloseDate" type="date"></label></div><button class="primary" type="submit">+ تسجيل صفقة</button></form>
+          <div id="dealList" class="hub-list"></div>
+        </section>
+        <section class="panel hub-panel"><div class="panel-head"><div><div class="eyebrow">FINANCE LEDGER</div><h4>الحركة المالية</h4><span>تسجيل الإيرادات والمصروفات — للإدارة فقط</span></div></div>
+          <form id="financeForm" class="hub-form manager-only"><div class="form-grid"><label>نوع الحركة<select id="financeKind"><option value="income">إيراد</option><option value="expense">مصروف</option></select></label><label>القيمة بالجنيه<input id="financeAmount" type="number" min="1" required></label><label>التصنيف<input id="financeCategory" required placeholder="عمولة، تسويق، إيجار..."></label><label>التاريخ<input id="financeDate" type="date" required></label></div><input id="financeReference" placeholder="مرجع / رقم إيصال (اختياري)"><textarea id="financeNotes" rows="2" placeholder="ملاحظات"></textarea><button class="primary" type="submit">+ تسجيل حركة مالية</button></form>
+          <div id="financeSummary" class="finance-summary"></div><div id="financeList" class="hub-list"></div>
+        </section>
+        <section class="panel hub-panel"><div class="panel-head"><div><div class="eyebrow">BRANCH DIRECTORY</div><h4>الفروع ومواقع العمل</h4><span>دليل الفروع وإدارتها</span></div></div>
+          <form id="branchForm" class="hub-form manager-only"><div class="form-grid"><label>اسم الفرع<input id="branchName" required placeholder="فرع الفيوم"></label><label>المدينة / العنوان<input id="branchLocation" placeholder="الفيوم"></label><label>مدير الفرع — البريد<input id="branchManager" placeholder="manager@example.com"></label></div><button class="primary" type="submit">+ إضافة فرع</button></form>
+          <div id="branchList" class="hub-list"></div>
+        </section>
+      </div>
+      <div class="hub-note" id="enterpriseMigrationNote"><b>ملاحظة إعداد:</b> تتطلب وحدات التشغيل الجديدة تشغيل ملف ترقية قاعدة البيانات المرفق مرة واحدة في Supabase SQL Editor. لن يتم تعديل أو حذف جداول العقارات والعملاء الحالية.</div>
     </section>
 
     <section id="reports" class="section">
@@ -113,11 +145,6 @@
       </div>
       <div class="panel report-rules"><h4>شكل التقرير</h4><div class="rule"><span>01</span>يدعم العربية وRTL بالكامل</div><div class="rule"><span>02</span>صفحات A4 واضحة بخط كبير ومقروء</div><div class="rule"><span>03</span>لا يوجد حد 2 أو 4 أو 10 سجلات — التصدير يضم كل المحدد</div><div class="rule"><span>04</span>كل بيانات العقار المسجلة تظهر في التقرير حسب نوعه</div></div>
     </section>
-    <section id="deals" class="section company-module" data-module="deals"><div class="section-head"><div><div class="eyebrow">SALES PIPELINE</div><h3>الصفقات والمبيعات</h3></div><div class="module-head-actions"><button class="ghost module-export" data-export-module="deals">تصدير CSV</button><button class="primary module-add" data-add-module="deals">+ صفقة جديدة</button></div></div><div class="module-kpis" id="dealsKpis"></div><div class="module-toolbar"><input id="dealsSearch" placeholder="ابحث عن صفقة أو عميل أو عقار"><select id="dealsFilter"><option value="">كل المراحل</option><option>عميل محتمل</option><option>تفاوض</option><option>معاينة</option><option>حجز</option><option>تم الإغلاق</option><option>ملغاة</option></select></div><div class="module-list" id="dealsList"></div></section>
-    <section id="tasks" class="section company-module" data-module="tasks"><div class="section-head"><div><div class="eyebrow">TEAM OPERATIONS</div><h3>المهام والمتابعة</h3></div><div class="module-head-actions"><button class="ghost module-export" data-export-module="tasks">تصدير CSV</button><button class="primary module-add" data-add-module="tasks">+ مهمة جديدة</button></div></div><div class="module-kpis" id="tasksKpis"></div><div class="module-toolbar"><input id="tasksSearch" placeholder="ابحث في المهام"><select id="tasksFilter"><option value="">كل الحالات</option><option>جديدة</option><option>قيد التنفيذ</option><option>مكتملة</option><option>متأخرة</option></select></div><div class="module-list" id="tasksList"></div></section>
-    <section id="appointments" class="section company-module" data-module="appointments"><div class="section-head"><div><div class="eyebrow">VIEWINGS & MEETINGS</div><h3>المعاينات والمواعيد</h3></div><div class="module-head-actions"><button class="ghost module-export" data-export-module="appointments">تصدير CSV</button><button class="primary module-add" data-add-module="appointments">+ موعد جديد</button></div></div><div class="module-toolbar"><input id="appointmentsSearch" placeholder="ابحث باسم العميل أو العقار"><select id="appointmentsFilter"><option value="">كل المواعيد</option><option>مجدول</option><option>تمت</option><option>ملغي</option></select></div><div class="module-list" id="appointmentsList"></div></section>
-    <section id="finance" class="section company-module" data-module="finance"><div class="section-head"><div><div class="eyebrow">FINANCE CONTROL</div><h3>الحسابات والعمولات</h3></div><div class="module-head-actions"><button class="ghost module-export" data-export-module="finance">تصدير CSV</button><button class="primary module-add" data-add-module="finance">+ حركة مالية</button></div></div><div class="module-kpis" id="financeKpis"></div><div class="module-toolbar"><input id="financeSearch" placeholder="ابحث في الحركات المالية"><select id="financeFilter"><option value="">كل الحركات</option><option>إيراد</option><option>مصروف</option><option>عمولة</option></select></div><div class="module-list" id="financeList"></div><p class="module-note">الحركات المالية المسجلة هنا هي سجل تشغيلي داخلي، وليست بديلاً عن الدفاتر أو المستندات المحاسبية الرسمية.</p></section>
-    <section id="analytics" class="section company-module" data-module="analytics"><div class="section-head"><div><div class="eyebrow">BUSINESS INTELLIGENCE</div><h3>تحليلات الشركة</h3></div><button class="ghost" id="refreshAnalytics">تحديث المؤشرات ↻</button></div><div id="analyticsContent"></div></section>
     <section id="team" class="section">
       <div class="section-head"><div><div class="eyebrow">COMPANY WORKSPACE</div><h3>فريق DREAM HOUSE</h3></div><span class="system-badge">إدارة المالك</span></div>
       <div class="team-intro panel"><div class="team-intro-mark"><img src="dream-house-mark.svg" alt=""></div><div><h4>مساحة عمل موحدة للشركة</h4><p>أضف حسابات أعضاء الفريق من لوحة Supabase Authentication، ثم ستظهر هنا لتحديد أدوارهم وإدارة صلاحياتهم.</p></div></div>
@@ -127,7 +154,7 @@
       <div class="section-head"><div><div class="eyebrow">ACTIVITY HISTORY</div><h3>سجل نشاط الشركة</h3></div></div><div id="auditList" class="team-list"></div>
     </section>
   </main>
-  <div class="floating-nav" role="navigation" aria-label="التنقل الرئيسي"><button data-section="dashboard"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><small>الرئيسية</small></button><button data-section="properties"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="1.5"/><path d="M8 7h2m4 0h2M8 11h2m4 0h2M10 21v-5h4v5"/></svg><small>العقارات</small></button><button data-section="clients"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.5a3.5 3.5 0 0 1 0 6.8M17 14a5.5 5.5 0 0 1 4.5 5.5"/></svg><small>العملاء</small></button><button data-section="reports"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M6 2.5h8l4 4V21H6z"/><path d="M14 2.5V7h4M9 12h6m-6 4h6"/></svg><small>PDF</small></button><button id="teamBottomNav" class="hidden" data-section="team"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.5a3.5 3.5 0 0 1 0 6.8M17 14a5.5 5.5 0 0 1 4.5 5.5"/></svg><small>الفريق</small></button></div>
+  <div class="floating-nav" role="navigation" aria-label="التنقل الرئيسي"><button data-section="dashboard"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><small>الرئيسية</small></button><button data-section="properties"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="1.5"/><path d="M8 7h2m4 0h2M8 11h2m4 0h2M10 21v-5h4v5"/></svg><small>العقارات</small></button><button data-section="clients"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.5a3.5 3.5 0 0 1 0 6.8M17 14a5.5 5.5 0 0 1 4.5 5.5"/></svg><small>العملاء</small></button><button data-section="operations"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-7"/></svg><small>الأعمال</small></button><button data-section="reports"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M6 2.5h8l4 4V21H6z"/><path d="M14 2.5V7h4M9 12h6m-6 4h6"/></svg><small>PDF</small></button><button data-section="companyHub"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h4m-4 4h10"/></svg><small>الشركة</small></button><button id="teamBottomNav" class="hidden" data-section="team"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.5a3.5 3.5 0 0 1 0 6.8M17 14a5.5 5.5 0 0 1 4.5 5.5"/></svg><small>الفريق</small></button></div>
 </div>
 
 <div id="propertyModal" class="modal hidden"><div class="modal-card property-modal-card"><button class="modal-close" data-close="propertyModal">×</button><div class="eyebrow">PROPERTY RECORD</div><h3 id="propertyModalTitle">إضافة عقار</h3><div class="type-hint" id="propertyTypeHint">اختار النوع؛ هتظهر لك بياناته فقط.</div><div class="type-quick" id="typeQuick"><button type="button" data-type-quick="شقة"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg> شقة</button><button type="button" data-type-quick="عمارة"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="1.5"/><path d="M8 7h2m4 0h2M8 11h2m4 0h2M10 21v-5h4v5"/></svg> عمارة</button><button type="button" data-type-quick="برج"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M7 21V3h10v18M4 21h16M10 7h1m2 0h1m-4 4h1m2 0h1m-4 4h1m2 0h1"/></svg> برج</button><button type="button" data-type-quick="أرض"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M3 19 6 5l13-2 2 15-18 1Z"/><path d="M7 15c3-4 6-5 11-6"/></svg> أرض</button></div><form id="propertyForm"><input type="hidden" id="propertyId"><div class="form-grid"><label>اسم/عنوان العقار<input id="pTitle" required></label><label>نوع العقار<select id="pType"><option>شقة</option><option>بيت</option><option>عمارة</option><option>برج</option><option>أرض</option><option>أرض مشاركة</option><option>أرض زراعية</option><option>فيلا</option><option>محل</option><option>مكتب</option></select></label><label>المنطقة<input id="pArea" placeholder="دله، المسلة..." required><small class="field-hint">أي منطقة تضيفها هنا ستظهر تلقائيًا في فلتر المناطق.</small></label><label>الغرض<select id="pPurpose"><option>بيع</option><option>إيجار</option></select></label><label>السعر<input id="pPrice" type="text" inputmode="decimal" required></label><label>المساحة بالمتر<input id="pSize" type="text" inputmode="decimal"></label></div>
@@ -150,12 +177,11 @@
 </div></details></div>
 <div class="media-upload-grid"><label class="media-upload" for="pImageFile"><span class="media-upload-icon">＋</span><b>صورة العقار</b><small>واجهة العمارة أو الشقة أو الأرض</small><input id="pImageFile" type="file" accept="image/*"><div id="pImagePreview" class="media-preview">اختر صورة لمعاينتها</div></label><label class="media-upload" for="pSketchFile"><span class="media-upload-icon">⌗</span><b>الكروكي / المخطط</b><small>صورة الرسم أو توزيع المساحة</small><input id="pSketchFile" type="file" accept="image/*"><div id="pSketchPreview" class="media-preview">اختر المخطط لمعاينته</div></label></div>
 <div class="details-tools"><button type="button" class="ghost" id="autoFillDetails">استخراج المواصفات من التفاصيل</button><small>املأ بعض الحقول تلقائيًا من النص المكتوب أدناه.</small></div><label>ملاحظات وتفاصيل إضافية<textarea id="pDesc" rows="4" placeholder="اكتب فقط التفاصيل الخاصة بهذا النوع من العقار..."></textarea></label><div class="modal-actions"><button type="button" class="ghost" data-close="propertyModal">إلغاء</button><button class="primary" type="submit">حفظ العقار</button></div></form></div></div>
-<div id="clientModal" class="modal hidden"><div class="modal-card"><button class="modal-close" data-close="clientModal">×</button><div class="eyebrow">CLIENT RECORD</div><h3>إضافة عميل</h3><form id="clientForm"><input type="hidden" id="clientId"><div class="form-grid"><label>اسم العميل<input id="cName" required></label><label>الهاتف<input id="cPhone" inputmode="tel" required></label><label>نوع المطلوب<select id="cType"><option>شقة</option><option>بيت</option><option>عمارة</option><option>محل</option><option>أرض</option><option>فيلا</option></select></label><label>الميزانية<input id="cBudget" type="number" min="0"></label><label>المنطقة المطلوبة<input id="cArea"></label><label>الحالة<select id="cStatus"><option>نشط</option><option>تم التعاقد</option><option>متوقف</option></select></label></div><label>ملاحظات<textarea id="cNotes" rows="4"></textarea></label><div class="modal-actions"><button type="button" class="ghost" data-close="clientModal">إلغاء</button><button class="primary" type="submit">حفظ العميل</button></div></form></div></div>
+<div id="clientModal" class="modal hidden"><div class="modal-card"><button class="modal-close" data-close="clientModal">×</button><div class="eyebrow">CLIENT RELATIONSHIP RECORD</div><h3>بيانات العميل والمتابعة</h3><form id="clientForm"><input type="hidden" id="clientId"><div class="form-grid"><label>اسم العميل<input id="cName" required></label><label>الهاتف<input id="cPhone" inputmode="tel" required></label><label>نوع المطلوب<select id="cType"><option>شقة</option><option>بيت</option><option>عمارة</option><option>محل</option><option>أرض</option><option>فيلا</option></select></label><label>الميزانية<input id="cBudget" type="number" min="0"></label><label>المنطقة المطلوبة<input id="cArea"></label><label>حالة العميل<select id="cStatus"><option>جديد</option><option>نشط</option><option>متابعة</option><option>مهتم</option><option>تفاوض</option><option>تم التعاقد</option><option>غير نشط</option></select></label><label>الموظف المسؤول<input id="cAssignedTo" placeholder="اسم الموظف"></label><label>ميعاد المتابعة القادمة<input id="cNextFollowup" type="date"></label></div><div class="deal-entry"><b>بيانات الصفقة (اختياري)</b><div class="form-grid"><label>قيمة التعاقد بالجنيه<input id="cDealValue" type="number" min="0" step="1000" placeholder="0"></label><label>نسبة العمولة %<input id="cCommissionRate" type="number" min="0" max="100" step="0.1" placeholder="مثلاً 2.5"></label></div><small>تُحتسب العمولة تقديريًا من قيمة التعاقد والنسبة المدخلة، ويمكن ترك الحقول فارغة إذا لم تتم الصفقة.</small></div><label>ملاحظات العميل<textarea id="cNotes" rows="3" placeholder="تفاصيل الطلب والتفضيلات..."></textarea></label><div class="followup-entry"><b>تسجيل آخر تواصل</b><div class="form-grid"><label>تاريخ التواصل<input id="cLastContact" type="date"></label><label>ملخص المكالمة / التواصل<input id="cContactNote" placeholder="تم الاتصال — ينتظر عرضًا مناسبًا"></label></div><small>عند إنشاء عميل جديد، يقترح النظام موعد متابعة بعد يومين ويمكنك تغييره.</small></div><div class="modal-actions"><button type="button" class="ghost" data-close="clientModal">إلغاء</button><button class="primary" type="submit">حفظ ملف العميل</button></div></form></div></div>
 
-<dialog id="moduleDialog" class="module-dialog"><form id="moduleForm" method="dialog"><div class="module-dialog-head"><div><div class="eyebrow" id="moduleEyebrow">COMPANY WORKSPACE</div><h3 id="moduleDialogTitle">إضافة سجل</h3></div><button type="button" class="modal-close" id="moduleClose">×</button></div><div id="moduleFields" class="module-form-grid"></div><div class="modal-actions"><button type="button" class="ghost" id="moduleCancel">إلغاء</button><button type="submit" class="primary">حفظ السجل</button></div></form></dialog>
 <div id="pdfStage" aria-hidden="true"></div>
-<script src="./pdf-engine.js?v=20261214-full-corporate-1"></script>
-<script src="./imported-data.js?v=20261214-full-corporate-1"></script>
-<script src="./supabase-config.js?v=20261214-full-corporate-1"></script>
-<script src="./app.js?v=20261214-full-corporate-1"></script>
+<script src="./pdf-engine.js?v=20261217-enterprise-v9"></script>
+<script src="./imported-data.js?v=20261217-enterprise-v9"></script>
+<script src="./supabase-config.js?v=20261217-enterprise-v9"></script>
+<script src="./app.js?v=20261217-enterprise-v9"></script>
 </body></html>

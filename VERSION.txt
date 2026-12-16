@@ -1,3 +1,7 @@
-DREAM HOUSE FULL CORPORATE SYSTEM
-Version: 2026.12.14-full-1
-Base: Existing Ocean Corporate build + full company modules
+DREAM HOUSE COMPANY CRM
+Release: V9 Enterprise Operations Suite
+Date: 2026-12-17
+Base: V8 Enterprise Operations (incremental upgrade)
+Core: Existing property/client CRM, Supabase auth, live sync and PDF engine retained
+New modules: shared tasks, deal pipeline, management finance ledger, branch directory
+Database: additive migration required: enterprise-v9.sql (run once)
